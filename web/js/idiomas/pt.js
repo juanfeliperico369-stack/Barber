@@ -233,4 +233,12 @@ Nada sobrando. O que fica é caráter.
 Coroa do Vento
 Sem pressa e sem molde. O comprimento conta sua história.
 Coroa do Raio
-Textura, fio e movimento. Parado você não fica.`;
+Textura, fio e movimento. Parado você não fica.
+Como cresce
+Hoje
+Em {n} semanas
+Já é hora do retoque
+Pediu
+Compartilhar correções
+Cortes que você mudou em relação ao que o cliente trouxe. Vão as proporções e os gostos, sem nomes nem notas.
+Salvar cliente`;

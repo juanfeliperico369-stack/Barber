@@ -233,4 +233,12 @@ Niente di troppo. Ciò che resta è carattere.
 Corona del Vento
 Senza fretta e senza stampo. La lunghezza racconta la tua storia.
 Corona del Fulmine
-Texture, taglio e movimento. Fermo non ci stai.`;
+Texture, taglio e movimento. Fermo non ci stai.
+Come cresce
+Oggi
+Tra {n} settimane
+È ora del ritocco
+Richiesto
+Condividi le correzioni
+I tagli che hai cambiato rispetto alla richiesta del cliente. Con proporzioni e gusti, senza nomi né note.
+Salva cliente`;

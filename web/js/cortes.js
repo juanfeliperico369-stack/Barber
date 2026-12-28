@@ -58,3 +58,16 @@ export const BARBAS = [
   { id: 'bigote', d: 1, l: 0, z: 'b', pide: 1, mm: 8 }
 ];
 export const barbaDe = id => BARBAS.find(b => b.id === id) || BARBAS[0];
+
+/** El mismo corte unas semanas después: el pelo crece unos 2,8 mm por semana, los lados se llenan y el degradado se borra. */
+export function crecer(c, sem) {
+  if (!sem) return c;
+  const mm = sem * 2.8, baja = c.guia[0] + mm / 3, corto = c.cm + mm / 10 < 1.5;
+  return { ...c, cm: c.cm + mm / 10, vol: Math.min(.95, c.vol + sem * .014), fl: c.fl ? Math.min(.95, c.fl + sem * .03) : 0, gl: c.gl > 5 ? c.gl : Math.min(4.8, c.gl + sem * .5),
+    guia: [baja, c.guia[1] + mm / 3], fade: baja > 4 ? 0 : Math.min(c.fade, baja > 2 ? 1 : 3), tex: c.tex === 'cero' ? 'corto' : c.tex === 'corto' && !corto ? '' : c.tex };
+}
+/** La barba también: solo avanza en quien le crece pareja. */
+export function crecerBarba(b, sem, sale) {
+  const orden = ['nada', 'sombra', 'corta', 'completa'], i = orden.indexOf(b.id); if (!sem || i < 0 || i === 3 || sale < 2) return b;
+  const mm = b.mm + sem * 2.6; return barbaDe(orden[Math.max(i, mm >= 16 ? 3 : mm >= 5 ? 2 : 1)]);
+}

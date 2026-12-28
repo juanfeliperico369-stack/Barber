@@ -233,4 +233,12 @@ Nothing extra. What's left is character.
 Crown of the Wind
 No rush, no mold. The length tells your story.
 Crown of Lightning
-Texture, edge and motion. You don't stand still.`;
+Texture, edge and motion. You don't stand still.
+How it grows
+Today
+In {n} weeks
+Time for a touch-up
+Asked for
+Share corrections
+Cuts you changed from what the client brought. Includes proportions and preferences, no names or notes.
+Save client`;

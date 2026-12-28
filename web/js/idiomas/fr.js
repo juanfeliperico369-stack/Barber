@@ -233,4 +233,12 @@ Rien de trop. Ce qui reste, c'est du caractère.
 Couronne du Vent
 Sans hâte et sans moule. La longueur raconte votre histoire.
 Couronne de l'Éclair
-Texture, tranchant et mouvement. Vous ne tenez pas en place.`;
+Texture, tranchant et mouvement. Vous ne tenez pas en place.
+Comment ça pousse
+Aujourd’hui
+Dans {n} semaines
+C’est l’heure de la retouche
+Demandé
+Partager les corrections
+Les coupes que tu as changées par rapport à la demande du client. Avec les proportions et les goûts, sans noms ni notes.
+Enregistrer le client`;

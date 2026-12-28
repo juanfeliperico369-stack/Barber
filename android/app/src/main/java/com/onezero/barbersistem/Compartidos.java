@@ -14,14 +14,14 @@ import java.io.FileNotFoundException;
 public final class Compartidos extends ContentProvider {
     private File archivo(Uri u) throws FileNotFoundException {
         String n = u.getLastPathSegment();
-        if (n == null || !n.matches("[a-z0-9-]{1,60}\\.(png|ics)")) throw new FileNotFoundException();
+        if (n == null || !n.matches("[a-z0-9-]{1,60}\\.(png|ics|json)")) throw new FileNotFoundException();
         File f = new File(new File(getContext().getCacheDir(), "compartir"), n);
         if (!f.isFile()) throw new FileNotFoundException();
         return f;
     }
     @Override public boolean onCreate() { return true; }
     @Override public ParcelFileDescriptor openFile(Uri u, String modo) throws FileNotFoundException { return ParcelFileDescriptor.open(archivo(u), ParcelFileDescriptor.MODE_READ_ONLY); }
-    @Override public String getType(Uri u) { return String.valueOf(u.getLastPathSegment()).endsWith(".png") ? "image/png" : "text/calendar"; }
+    @Override public String getType(Uri u) { return MainActivity.mime(String.valueOf(u.getLastPathSegment())); }
     @Override public Cursor query(Uri u, String[] p, String s, String[] a, String o) {
         MatrixCursor c = new MatrixCursor(new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE});
         try { File f = archivo(u); c.addRow(new Object[]{f.getName(), f.length()}); } catch (FileNotFoundException e) { /* sin fila: no existe */ }

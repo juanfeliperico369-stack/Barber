@@ -17,7 +17,8 @@ Que nadie se siente en la silla sin saber qué pedir, y que el barbero reciba un
 
 - **Escáner:** guía por texto y voz, espera a que la persona esté de frente, con luz y quieta, y toma sola doce medidas.
 - **Lámina:** retrato, tres caminos, barba, plano, razones, mezcla de formas, cuidado, datos poco conocidos. Se muestra al barbero con un QR, se envía por WhatsApp, se guarda como imagen, en el álbum o en el calendario.
-- **Modo barbero:** abre la ficha, trae lista antes de cortar, nombre y notas.
+- **Cómo crece:** un deslizador muestra el corte y la barba hasta ocho semanas después, y avisa cuándo toca retoque.
+- **Modo barbero:** abre la ficha, dice qué pidió el cliente, trae lista antes de cortar, nombre y notas.
 
 ## Mapa del código
 | Archivo | Qué hace |
@@ -38,4 +39,4 @@ Que nadie se siente en la silla sin saber qué pedir, y que el barbero reciba un
 ## Cómo aconseja
 Suma razones con peso: textura (hasta ±26), entradas (±26), silueta (altura 19, ancho 16, flequillo 15), crecimiento que falta (hasta −26), tiempo, aire, coronilla, nuca y piel. La forma del rostro **pesa menos** que el pelo que se tiene. «El seguro» y «el distinto» nunca son cortes de máxima osadía salvo que no haya otro.
 
-Los pesos son criterio nuestro, basado en el oficio. Falta que los barberos los corrijan.
+Los pesos son criterio nuestro, basado en el oficio. Los barberos los corrigen al cambiar el corte: el archivo de correcciones lleva proporciones y gustos, sin nombre ni notas, solo sale si el barbero lo comparte, y se lee con `tools/oficio.mjs`.

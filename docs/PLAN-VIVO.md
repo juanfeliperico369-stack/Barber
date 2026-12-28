@@ -10,7 +10,7 @@ Estados: **Completado · En proceso · Pendiente · Del autor**. El plan cambia:
 | 3 | Accesibilidad | Sin cámara, voz, texto grande, contraste, teclado, menos movimiento, 9 idiomas | Completado en código; Pendiente con personas |
 | 4 | Segundo desarrollo | Modo barbero, clientes, QR, WhatsApp, recordatorio, APK, sin internet | Completado en código; Pendiente en celulares reales |
 | 5 | Errores | Fallas que reporte el autor o la barbería | En proceso |
-| 6 | Tercer desarrollo | Calibrar con el oficio: que los barberos corrijan recomendaciones y guías | Pendiente (necesita a los barberos) |
+| 6 | Tercer desarrollo | Calibrar con el oficio: que los barberos corrijan recomendaciones y guías | En proceso: la herramienta está (1.1.0); faltan los barberos |
 | 7 | Detalles | Afinar mechones, gafas, canas, gorras; más cortes locales | Pendiente |
 | 8 | Optimización | Medir en un Android modesto; bajar los 14 MB del motor de visión | Pendiente |
 | 9 | Reimaginar | Ver `PROPUESTAS.md` | Pendiente |
@@ -28,7 +28,8 @@ Estados: **Completado · En proceso · Pendiente · Del autor**. El plan cambia:
 | Funciona sin internet y cada quien es dueño de sus datos | Completado |
 | Documentos, relevo, auditoría, negocio, legal | Completado |
 | Anuncios, niveles, venta por 5 dólares | No se hizo: el autor aclaró que lo de videojuego no aplica. Ver pregunta 2 |
-| Publicar en web y tiendas | Pendiente: PR a `main` y cuentas del autor |
+| Publicar en web y tiendas | En proceso: unida a `main`. Tiendas: pendientes las cuentas del autor |
+| «Sigue» (28-dic) | Completado: 1.1.0, crecimiento por semanas y correcciones del barbero |
 
 ## Preguntas para el autor (con lo que se decidió mientras tanto)
 1. ¿La barbería autoriza por escrito usar su nombre y logo? *Se usaron, porque la app es para ellos.*
