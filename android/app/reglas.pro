@@ -1,0 +1,1 @@
+-keepclassmembers class com.onezero.barbersistem.** { @android.webkit.JavascriptInterface <methods>; }
