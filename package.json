@@ -1,0 +1,14 @@
+{
+  "name": "barbersistem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guía de estilo y cuidado para barberías: escanea el rostro en el equipo y aconseja corte y barba con un retrato a tinta.",
+  "scripts": {
+    "construir": "node tools/construir.mjs",
+    "prueba": "node pruebas/rapida.mjs",
+    "todo": "node tools/todo.mjs",
+    "iconos": "node tools/iconos.mjs",
+    "ver": "node tools/servir.mjs"
+  }
+}

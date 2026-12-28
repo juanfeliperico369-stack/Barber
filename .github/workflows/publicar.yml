@@ -1,0 +1,35 @@
+# En cada subida: prueba, construye y compila Android. Desde main, además, publica la web.
+name: BarberSistem
+on:
+  push:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'barber-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm run prueba && npm run construir && npm run todo
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.13 }
+      - run: gradle -p android assembleRelease lintDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: BarberSistem, path: "dist/*.html\nandroid/app/build/outputs/apk/release/*.apk" }
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with: { path: dist/web }
+  web:
+    needs: comprobar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - id: p
+        uses: actions/deploy-pages@v4
