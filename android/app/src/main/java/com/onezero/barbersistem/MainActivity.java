@@ -110,13 +110,15 @@ public final class MainActivity extends Activity {
         eleccion.onReceiveValue(r == RESULT_OK && d != null && d.getData() != null ? new Uri[]{d.getData()} : null); eleccion = null;
     }
 
+    static String mime(String n) { return n.endsWith(".png") ? "image/png" : n.endsWith(".json") ? "application/json" : "text/calendar"; }
+
     private final class Puente {
         @JavascriptInterface public void compartir(String nombre, String tipo, String b64) {
-            if (!nombre.matches("[a-z0-9-]{1,60}\\.(png|ics)")) return;
+            if (!nombre.matches("[a-z0-9-]{1,60}\\.(png|ics|json)")) return;
             File d = new File(getCacheDir(), "compartir"); if (!d.isDirectory() && !d.mkdirs()) return;
             try (FileOutputStream o = new FileOutputStream(new File(d, nombre))) { o.write(Base64.decode(b64, Base64.DEFAULT)); } catch (IOException e) { return; }
-            Uri u = Uri.parse("content://" + getPackageName() + ".compartidos/" + nombre); boolean img = nombre.endsWith(".png");
-            Intent i = img ? new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, u) : new Intent(Intent.ACTION_VIEW).setDataAndType(u, "text/calendar");
+            Uri u = Uri.parse("content://" + getPackageName() + ".compartidos/" + nombre); boolean cita = nombre.endsWith(".ics");
+            Intent i = cita ? new Intent(Intent.ACTION_VIEW).setDataAndType(u, mime(nombre)) : new Intent(Intent.ACTION_SEND).setType(mime(nombre)).putExtra(Intent.EXTRA_STREAM, u);
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); i.setClipData(ClipData.newRawUri("", u));
             runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, null)); } catch (ActivityNotFoundException e) { /* ninguna app lo abre */ } });
         }

@@ -1,6 +1,6 @@
 // Comprobación de un segundo: textos completos, conexiones entre archivos, dibujos sin huecos, ficha de ida y vuelta.
 import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict';
-import { CLAVES } from '../web/js/idiomas/claves.js'; import { CORTES, BARBAS } from '../web/js/cortes.js'; import { BARBERIA } from '../web/js/barberia.js';
+import { CLAVES } from '../web/js/idiomas/claves.js'; import { CORTES, BARBAS, crecer, crecerBarba } from '../web/js/cortes.js'; import { BARBERIA } from '../web/js/barberia.js';
 import { FORMAS, formas, medidasDe } from '../web/js/forma.js'; import { POR_DEFECTO, SALUD, aconsejar, aconsejarBarba, puntuar } from '../web/js/consejo.js';
 import { retrato, plano, rostroDeMedidas, PIELES, PELOS } from '../web/js/dibujo.js'; import * as Ficha from '../web/js/ficha.js';
 const W = path.resolve(import.meta.dirname, '../web'), app = fs.readFileSync(W + '/js/app.js', 'utf8');
@@ -24,6 +24,7 @@ for (const f of FORMAS) for (const tipo of TIPOS) for (const cabello of [0, 1, 2
   a.lista.forEach(x => x.razones.forEach(z => { if (z.k !== 'catalogo') assert.ok(CLAVES.includes('r_' + z.k), z.k); }));
 }
 const E = { med: { ...medidasDe('cuadrada'), lado: -.12 }, r: { ...POR_DEFECTO, tipo: 'rizado', gafas: true, salud: ['hongo'] }, corte: 'crop', barba: 'corta', piel: '#aabbcc', pelo: '#112233' };
+for (const c of CORTES) { let ant = c; for (let k = 1; k <= 8; k++) { const g = crecer(c, k); assert.ok(g.cm > ant.cm && g.fade <= ant.fade && g.gl >= ant.gl, 'crecer ' + c.id); ant = g; for (const tipo of TIPOS) assert.ok(!/NaN|undefined|Infinity/.test(retrato({ rostro: rostroDeMedidas(medidasDe('redonda')), corte: g, barba: crecerBarba(BARBAS[k % BARBAS.length], k, 3), tipo, piel: PIELES[1], pelo: PELOS[1], ent: k % 3 })), `crecer ${c.id} ${k} ${tipo}`); } }
 const v = Ficha.leer(Ficha.escribir(E)); assert.equal(v.corte, 'crop'); assert.equal(v.r.tipo, 'rizado'); assert.ok(Math.abs(v.med.largo - E.med.largo) < .001 && v.med.lado === -.12); assert.deepEqual(v.r.salud, [], 'la salud no viaja');
 for (const malo of ['', '1.2.3', '<img>', '1' + '.x'.repeat(21), Ficha.escribir(E).replace('crop', '"><b')]) assert.equal(Ficha.leer(malo), null);
 for (const f of fs.readdirSync(W + '/js', { recursive: true }).filter(f => /\.js$/.test(f))) for (const [, r] of fs.readFileSync(path.join(W, 'js', f), 'utf8').matchAll(/(?:from|import\()\s*'(\.[^']+)'/g)) assert.ok(fs.existsSync(path.join(W, 'js', path.dirname(f), r)), `${f} → ${r}`);

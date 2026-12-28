@@ -14,6 +14,8 @@ La SIC trata el reconocimiento facial como dato sensible: pide autorización pre
 | Salud (también sensible) | No se guarda ni viaja al barbero |
 | Menores | Con un adulto responsable |
 
+**Correcciones:** el archivo que comparte el barbero no lleva nombre, notas ni foto, pero sí proporciones del rostro, color de piel y pelo. Se comparte solo con el autor, y la autorización del cliente debe mencionarlo.
+
 **Pendiente:** quien use el **modo barbero** guarda nombres y notas en su equipo; esa barbería necesita su política de datos y la autorización del cliente. No hay clave de acceso: la tableta debe tener bloqueo de pantalla.
 
 ## Patentes

@@ -233,4 +233,12 @@ Nada de sobra. Lo que queda es carácter.
 Corona de Viento
 Sin prisa y sin molde. El largo cuenta tu historia.
 Corona de Rayo
-Textura, filo y movimiento. Quieto no te quedas.`;
+Textura, filo y movimiento. Quieto no te quedas.
+Cómo crece
+Hoy
+En {n} semanas
+Ya toca retoque
+Pidió
+Compartir correcciones
+Cortes que cambiaste frente a lo que traía el cliente. Van las proporciones y los gustos, sin nombres ni notas.
+Guardar cliente`;

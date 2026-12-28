@@ -1,5 +1,5 @@
 import { CLAVES } from './idiomas/claves.js';
-import { CORTES, BARBAS, corteDe, barbaDe } from './cortes.js';
+import { CORTES, BARBAS, corteDe, barbaDe, crecer, crecerBarba } from './cortes.js';
 import { FORMAS, formas, medidasDe } from './forma.js';
 import { POR_DEFECTO, SALUD, aconsejar, aconsejarBarba, puntuar } from './consejo.js';
 import { retrato, plano, rostroDePuntos, rostroDeMedidas, PIELES, PELOS } from './dibujo.js';
@@ -51,7 +51,7 @@ const bt = (a, txt, c = '', ex = '') => `<button type="button" class="b ${c}" da
 const cabeza = (tit, a = 'atras') => `<header class="cab">${bt(a, `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg><span>${t('volver')}</span>`, 'plano')}<h1 tabindex="-1">${tit}</h1></header>`;
 const opciones = (k, titulo, ops, val) => `<fieldset class="q"><legend>${titulo}</legend><div class="ops">${ops.map(([v, txt, dib]) => `<label class="op${dib ? ' dib' : ''}"><input type="radio" name="${k}" value="${v}" ${String(v) === String(val) ? 'checked' : ''}><span>${dib || ''}${txt}</span></label>`).join('')}</div></fieldset>`;
 const ladoDe = () => (E.med.lado || 0) < 0 ? -1 : 1;
-const pintar = (c, o = {}) => retrato({ rostro: E.rostro && (E.tinta || !o.foto) ? E.rostro : rostroDeMedidas(E.med), corte: c, barba: barbaDe(o.barba ?? E.barba), tipo: E.r.tipo, piel: E.piel, pelo: E.pelo, ent: E.r.cabello, gafas: E.r.gafas && !(E.foto && E.tinta && o.foto), lado: ladoDe(), foto: o.foto && E.tinta ? E.foto : null, fondo: o.fondo, titulo: nom(c) });
+const pintar = (c, o = {}) => retrato({ rostro: E.rostro && (E.tinta || !o.foto) ? E.rostro : rostroDeMedidas(E.med), corte: c, barba: o.sem ? crecerBarba(barbaDe(E.barba), o.sem, E.r.barba) : barbaDe(o.barba ?? E.barba), tipo: E.r.tipo, piel: E.piel, pelo: E.pelo, ent: E.r.cabello, gafas: E.r.gafas && !(E.foto && E.tinta && o.foto), lado: ladoDe(), foto: o.foto && E.tinta ? E.foto : null, fondo: o.fondo, titulo: nom(c) });
 
 // ---- Pantallas ----
 const VISTAS = {
@@ -84,7 +84,7 @@ ${E.foto ? '' : opciones('piel', t('q_piel'), PIELES.map(c => [c, `<i class="mu"
 <fieldset class="q"><legend>${t('q_salud')}</legend><div class="ops">${Object.keys(SALUD).map(k => `<label class="op"><input type="checkbox" name="salud" value="${k}" ${r.salud.includes(k) ? 'checked' : ''}><span>${t('s_' + k)}</span></label>`).join('')}<label class="op"><input type="checkbox" name="gafas" ${r.gafas ? 'checked' : ''}><span>${t('gafas')}</span></label></div></fieldset>
 <div class="fijo"><button class="b fuerte">${t('ver')}</button></div></form>`; },
 
-  lamina: () => `${cabeza(cliente ? t('ficha') : t('rostro'), 'atras')}<div class="hoja"><section class="vineta papel lamina"><div id="retrato"></div></section>
+  lamina: () => `${cabeza(cliente ? t('ficha') : t('rostro'), 'atras')}<div class="hoja"><section class="vineta papel lamina"><div id="retrato"></div><label class="crece"><span>${t('crecida')}</span><output id="creceT">${t('hoy')}</output><input type="range" id="crece" min="0" max="8" step="1" value="0" aria-valuetext="${t('hoy')}"></label></section>
 <section class="lado"><div id="tres" class="tres" role="radiogroup" aria-label="${t('catalogo')}"></div><div id="titulo" aria-live="polite"></div>
 <div class="acc">${cliente ? '' : bt('qr', t('mostrar'), 'fuerte') + bt('whatsapp', t('enviar'))}${bt('reservar', t('reservar'))}</div>
 <fieldset class="q"><legend>${t('barba')}</legend><div class="ops corr" id="barbas"></div></fieldset></section></div>
@@ -93,11 +93,11 @@ ${cliente ? VISTAS.trabajo() : `<div class="cols"><section class="vineta tinta" 
 <section class="sabias"><h2 class="oculto">${t('pocos')}</h2>${[1, 2, 3, 4, 5].map(i => `<details class="vineta"><summary><small>${t('todos')}</small>${t('x' + i)}</summary><div><small>${t('pocos')}</small><p>${t('y' + i)}</p></div></details>`).join('')}</section>
 <div class="acc fin">${bt('guardar', t('guardar'))}${bt('imagen', t('lamina'))}${bt('recordar', t('recordar'))}${bt('nuevo', t('nuevo'))}</div>`}`,
 
-  trabajo: () => `<section class="vineta azul trabajo"><h2>${t('revisar')}</h2>${[1, 2, 3, 4, 5].map(i => `<label class="chk"><input type="checkbox"><span>${t('w' + i)}</span></label>`).join('')}
-<label class="campo">${t('nombre')}<input id="cNombre" maxlength="60" autocomplete="off" value="${esc(cliente?.nombre || '')}"></label><label class="campo">${t('nota')}<textarea id="cNota" rows="3" maxlength="600">${esc(cliente?.nota || '')}</textarea></label>${bt('guardarCliente', t('guardar'), 'fuerte')}</section>`,
+  trabajo: () => `<section class="vineta azul trabajo">${cliente?.pidio && corteDe(cliente.pidio[0]) ? `<p>${t('pidio')}: <b>${esc(nom(corteDe(cliente.pidio[0])))} · ${t('bb_' + barbaDe(cliente.pidio[1]).id)}</b></p>` : ''}<h2>${t('revisar')}</h2>${[1, 2, 3, 4, 5].map(i => `<label class="chk"><input type="checkbox"><span>${t('w' + i)}</span></label>`).join('')}
+<label class="campo">${t('nombre')}<input id="cNombre" maxlength="60" autocomplete="off" value="${esc(cliente?.nombre || '')}"></label><label class="campo">${t('nota')}<textarea id="cNota" rows="3" maxlength="600">${esc(cliente?.nota || '')}</textarea></label>${bt('guardarCliente', t('guardarcli'), 'fuerte')}</section>`,
 
   album: () => lista('album', t('album')),
-  barbero: () => `${cabeza(t('barbero'))}<p class="nota">${t('barberotxt')}</p><form id="pegar" class="pegar"><label class="campo">${t('pegar')}<input id="enlace" inputmode="url" autocomplete="off"></label><button class="b fuerte">${t('abrir')}</button></form>${tarjetas('clientes')}`,
+  barbero: () => `${cabeza(t('barbero'))}<p class="nota">${t('barberotxt')}</p><form id="pegar" class="pegar"><label class="campo">${t('pegar')}<input id="enlace" inputmode="url" autocomplete="off"></label><button class="b fuerte">${t('abrir')}</button></form>${oficio().length ? `<section class="vineta tinta oficio"><p>${t('oficiotxt')}</p>${bt('oficio', `${t('oficio')} (${oficio().length})`)}</section>` : ''}${tarjetas('clientes')}`,
 
   ajustes: () => `${cabeza(t('ajustes'))}<form id="aju">${opciones('idioma', t('idioma'), Object.entries(IDIOMAS), aj.idioma)}
 <fieldset class="q"><legend class="oculto">${t('ajustes')}</legend>${['grande', 'contraste', 'voz'].map(k => `<label class="chk"><input type="checkbox" name="${k}" ${aj[k] ? 'checked' : ''}><span>${t(k)}</span></label>`).join('')}</fieldset></form>
@@ -140,17 +140,24 @@ const DESPUES = {
       if (!E.foto) { E.piel = d.get('piel'); E.pelo = d.get('pelo'); }
       E.corte = E.barba = null; ir('lamina'); };
   },
-  lamina() { consejo = aconsejar(E.med, E.r); E.corte ||= consejo.tres[0][1].corte.id; escogerBarba(); lamina(true); },
-  barbero() { $('#pegar').onsubmit = e => { e.preventDefault(); const f = Ficha.leer(($('#enlace').value.split('#f=')[1] || '').trim()); if (f) abrirFicha(f); else avisar(t('malenlace')); }; },
+  lamina() { E.sem = 0; $('#crece').oninput = e => { E.sem = +e.target.value; retratar(); }; consejo = aconsejar(E.med, E.r); E.corte ||= consejo.tres[0][1].corte.id; escogerBarba(); lamina(true); },
+  barbero() { $('#pegar').onsubmit = e => { e.preventDefault(); const f = Ficha.leer(($('#enlace').value.split('#f=')[1] || '').trim()); if (f) abrirFicha(f, { pidio: pedido(f) }); else avisar(t('malenlace')); }; },
   ajustes() { $('#aju').onchange = async e => { const x = e.target; if (x.name === 'idioma') await hablar(x.value); else aj[x.name] = x.checked; ajustar(); if (x.name === 'idioma') { ir('ajustes', { atras: true }); $(`[value=${aj.idioma}]`).focus(); } }; }
 };
 
 function escogerBarba() { E.barba ||= aconsejarBarba(E.med, E.r, corteDe(E.corte))[0].id; }
 
+/** El retrato grande, hoy o dentro de unas semanas. */
+function retratar() {
+  const c = corteDe(E.corte), s = E.sem || 0, txt = s ? t('ensem', { n: s }) + (s >= c.sem ? ' · ' + t('yatoca') : '') : t('hoy');
+  $('#retrato').innerHTML = pintar(crecer(c, s), { foto: true, sem: s }) + (E.foto ? `<div class="alterna">${bt('tinta', t('tinta'), 'chico', `aria-pressed="${E.tinta}"`)}${bt('dibujo', t('dibujo'), 'chico', `aria-pressed="${!E.tinta}"`)}</div>` : '');
+  $('#creceT').textContent = txt; $('#crece').value = s; $('#crece').setAttribute('aria-valuetext', txt);
+}
+
 /** Todo lo de la lámina que cambia con el corte o la barba. */
 function lamina(primera) {
   const c = corteDe(E.corte), b = barbaDe(E.barba), P = puntuar(c, E.med, E.r), tres = consejo.tres.some(([, x]) => x.corte.id === c.id) ? consejo.tres : [...consejo.tres.slice(0, 2), [null, P]];
-  $('#retrato').innerHTML = pintar(c, { foto: true }) + (E.foto ? `<div class="alterna">${bt('tinta', t('tinta'), 'chico', `aria-pressed="${E.tinta}"`)}${bt('dibujo', t('dibujo'), 'chico', `aria-pressed="${!E.tinta}"`)}</div>` : '');
+  retratar();
   $('#titulo').innerHTML = `<h2>${esc(nom(c))}</h2><p class="corona"><b>${t('co_' + c.corona)}</b> ${t('cl_' + c.corona)}</p>`;
   $('#tres').innerHTML = tres.map(([k, x]) => `<button type="button" role="radio" aria-checked="${x.corte.id === c.id}" data-a="corte" data-id="${x.corte.id}">${pintar(x.corte, { fondo: false, barba: aconsejarBarba(E.med, E.r, x.corte)[0].id })}<span>${k ? t(k) : esc(nom(x.corte))}</span></button>`).join('') + `<button type="button" class="mas" data-a="catalogo"><b>+${CORTES.length - 3}</b><span>${t('catalogo')}</span></button>`;
   if (primera) $('#barbas').innerHTML = aconsejarBarba(E.med, { ...E.r, barba: Math.max(E.r.barba, barbaDe(E.barba).pide) }, c).map(x => `<label class="op"><input type="radio" name="bb" value="${x.id}" ${x.id === E.barba ? 'checked' : ''}><span>${t('bb_' + x.id)}</span></label>`).join('');
@@ -211,6 +218,9 @@ function recibir(r) {
 const enlace = () => (location.protocol === 'https:' && location.hostname !== 'appassets.androidplatform.net' ? location.origin + location.pathname : BARBERIA.enlace) + '#f=' + Ficha.escribir(E);
 const limpio = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n));
 const textoFicha = () => `*BarberSistem* · ${nom(corteDe(E.corte))}\n` + filas(corteDe(E.corte), barbaDe(E.barba)).map(([k, v]) => `${k}: ${limpio(v)}`).join('\n') + `\n${enlace()}`;
+const pedido = f => [f.corte, f.barba];
+/** Lo que el barbero cambió, sin nombre ni notas: con esto se ajustan los pesos (tools/oficio.mjs). */
+const oficio = () => lee('clientes', []).flatMap(x => { const f = Ficha.leer(x.f); return f && x.pidio && (x.pidio[0] !== f.corte || x.pidio[1] !== f.barba) ? [{ pidio: x.pidio, hizo: pedido(f), f: Ficha.escribir(f) }] : []; });
 function abrirFicha(f, dato = {}) { cliente = dato; E = { ...nuevoCaso(), ...f }; ir('lamina'); }
 function bajar(blob, nombre) {
   if (globalThis.BSNativo) { const l = new FileReader(); l.onload = () => BSNativo.compartir(nombre, blob.type, l.result.split(',')[1]); return l.readAsDataURL(blob); }
@@ -218,7 +228,7 @@ function bajar(blob, nombre) {
 }
 async function imagen() {
   const c = corteDe(E.corte), W = 1080, H = 1500, k = document.createElement('canvas'), x = k.getContext('2d'); k.width = W; k.height = H;
-  const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent($('#retrato svg').outerHTML.replace('<svg ', '<svg width="1000" height="1283" ')); await i.decode(); await document.fonts.ready;
+  const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pintar(c, { foto: true }).replace('<svg ', '<svg width="1000" height="1283" ')); await i.decode(); await document.fonts.ready;
   x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; x.fillRect(40, 40, W - 80, 1090); x.save(); x.beginPath(); x.rect(40, 40, W - 80, 1090); x.clip(); x.drawImage(i, 40, 20, 1000, 1283); x.restore();
   const fam = getComputedStyle(raiz).getPropertyValue('--titulo'), cu = getComputedStyle(document.body).fontFamily;
   let tam = 82; do x.font = `${tam -= 2}px ${fam}`; while (x.measureText(nom(c)).width > W - 80); x.fillStyle = '#fff'; x.textBaseline = 'top'; x.fillText(nom(c), 40, 1160);
@@ -237,7 +247,7 @@ const HACE = {
   atras: () => history.state?.v ? history.back() : ir('inicio', { atras: true }),
   escanear: () => { cliente = null; consentir(() => ir('camara')); }, sincamara: () => { E = nuevoCaso(); cliente = null; ir('preguntas'); }, tomar: () => cerrarCamara?.ya?.(),
   album: () => ir('album'), barbero: () => ir('barbero'), ajustes: () => ir('ajustes'), nuevo: () => { E = nuevoCaso(); cliente = null; ir('inicio'); },
-  corte: b => { E.corte = b.dataset.id; if (!cliente) { E.barba = null; escogerBarba(); } const f = document.activeElement?.dataset?.id; lamina(); const s = $(`#barbas [value=${E.barba}]`); if (s) s.checked = true; if (f) $(`#tres [data-id=${f}]`)?.focus(); },
+  corte: b => { E.corte = b.dataset.id; E.sem = 0; if (!cliente) { E.barba = null; escogerBarba(); } const f = document.activeElement?.dataset?.id; lamina(); const s = $(`#barbas [value=${E.barba}]`); if (s) s.checked = true; if (f) $(`#tres [data-id=${f}]`)?.focus(); },
   tinta: () => { E.tinta = true; lamina(); }, dibujo: () => { E.tinta = false; lamina(); },
   catalogo: () => dialogo(`<div class="cab"><h2>${t('catalogo')}</h2>${bt('x', t('cerrar'), 'plano')}</div><div class="cat">${consejo.lista.map(x => `<button type="button" data-a="corte" data-id="${x.corte.id}">${pintar(x.corte, { fondo: false })}<span>${esc(nom(x.corte))}</span><i style="--p:${x.va / 100}"></i></button>`).join('')}</div>`, (a, b) => { if (a === 'corte') { HACE.corte(b); scrollTo({ top: 0, behavior: quieto.matches ? 'auto' : 'smooth' }); } }).classList.add('ancho'),
   async qr() { const q = (await import('./qr.mjs')).default(0, 'M'); q.addData(enlace()); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
@@ -245,14 +255,15 @@ const HACE = {
   whatsapp: () => open(`https://wa.me/${BARBERIA.whatsapp}?text=${encodeURIComponent(textoFicha())}`, '_blank', 'noopener'),
   reservar: () => open(BARBERIA.reservas, '_blank', 'noopener'),
   guardar: () => { const l = lee('album', []); l.unshift({ d: Date.now(), f: Ficha.escribir(E) }); if (pon('album', l.slice(0, 60))) avisar(t('guardado')); },
-  guardarCliente: () => { const l = lee('clientes', []), x = { d: Date.now(), f: Ficha.escribir(E), nombre: $('#cNombre').value.trim(), nota: $('#cNota').value.trim() }; if (cliente.i != null && l[cliente.i]) l.splice(cliente.i, 1); l.unshift(x); cliente = { ...x, i: 0 }; if (pon('clientes', l.slice(0, 500))) avisar(t('guardado')); },
+  guardarCliente: () => { const l = lee('clientes', []), x = { d: Date.now(), f: Ficha.escribir(E), nombre: $('#cNombre').value.trim(), nota: $('#cNota').value.trim(), pidio: cliente.pidio }; if (cliente.i != null && l[cliente.i]) l.splice(cliente.i, 1); l.unshift(x); cliente = { ...x, i: 0 }; if (pon('clientes', l.slice(0, 500))) avisar(t('guardado')); },
   abrirGuardado: b => { const x = lee(b.dataset.k, [])[b.dataset.i], f = Ficha.leer(x?.f); if (!f) return; if (b.dataset.k === 'clientes') abrirFicha(f, { ...x, i: +b.dataset.i }); else { cliente = null; E = { ...nuevoCaso(), ...f }; ir('lamina'); } },
   borrar: b => { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = t('borrarok'); return; } const l = lee(b.dataset.k, []); l.splice(+b.dataset.i, 1); pon(b.dataset.k, l); ir(vista, { atras: true }); },
+  oficio: () => bajar(new Blob([JSON.stringify({ app: 'barbersistem', v: 1, casos: oficio() })], { type: 'application/json' }), 'barbersistem-oficio.json'),
   imagen: () => imagen().catch(console.error), recordar
 };
 raiz.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) HACE[b.dataset.a]?.(b); });
 
-function deEnlace() { const f = Ficha.leer(location.hash.split('#f=')[1]); if (!f) return false; history.replaceState(null, '', location.pathname + location.search); abrirFicha(f, {}); return true; }
+function deEnlace() { const f = Ficha.leer(location.hash.split('#f=')[1]); if (!f) return false; history.replaceState(null, '', location.pathname + location.search); abrirFicha(f, { pidio: pedido(f) }); return true; }
 addEventListener('hashchange', deEnlace);
 
 await hablar(aj.idioma); ajustar();

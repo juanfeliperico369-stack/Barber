@@ -14,4 +14,5 @@ cuidado noes u_caspa u_picazon u_granitos u_tirones u_sol u_caida u_parches u_ho
 todos pocos x1 y1 x2 y2 x3 y3 x4 y4 x5 y5
 reservar enviar mostrar qrtexto lamina guardar guardado recordar catalogo tinta dibujo album vacio borrar borrarok
 barbero barberotxt pegar abrir nombre nota revisar w1 w2 w3 w4 w5 ajustes idioma grande contraste voz nuevo malenlace sinprecio
-co_navaja cl_navaja co_brasa cl_brasa co_marea cl_marea co_roca cl_roca co_viento cl_viento co_rayo cl_rayo`.split(/\s+/);
+co_navaja cl_navaja co_brasa cl_brasa co_marea cl_marea co_roca cl_roca co_viento cl_viento co_rayo cl_rayo
+crecida hoy ensem yatoca pidio oficio oficiotxt guardarcli`.split(/\s+/);
